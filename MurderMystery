@@ -1,0 +1,433 @@
+-- Obfuscated by X-Team Protection System
+local _0x1a2b3c = loadstring(game:HttpGet('https://sirius.menu/rayfield', true))()
+local _0x4d5e6f, _0x7g8h9i, _0x1j2k3l = false, false, false
+local _0x4m5n6o = _0x1a2b3c:CreateWindow({Name = "🔫 Key System - Murder Mystery Spawner", LoadingTitle = "Verificación", LoadingSubtitle = "by technoourielcompany", ConfigurationSaving = {Enabled = false}, Discord = {Enabled = false}, KeySystem = false})
+local _0x7p8q9r = _0x4m5n6o:CreateTab("Key", 4483362458)
+local _0x1s2t3u = _0x7p8q9r:CreateInput({Name = "Introduce tu Key", PlaceholderText = "Escribe tu clave aquí...", RemoveTextAfterFocusLost = false, Callback = function(_0xv1w2x3)
+    if string.lower(_0xv1w2x3) == "miclave123" then
+        _0x4d5e6f = true
+        _0x1a2b3c:Notify({Title = "✅ Correcto", Content = "Clave verificada con éxito", Duration = 3})
+        _0xy4z5a6()
+    else
+        _0x1a2b3c:Notify({Title = "❌ Error", Content = "Clave incorrecta", Duration = 3})
+    end
+end})
+local _0x7b8c9d = _0x7p8q9r:CreateButton({Name = "📋 Get Key", Callback = function()
+    local _0xe1f2g3 = "https://roblox.com.ge/communities/4362678772/"
+    setclipboard(_0xe1f2g3)
+    _0x1a2b3c:Notify({Title = "📋 Copiado", Content = "Se copió el link de la Key al portapapeles", Duration = 3})
+end})
+
+function _0xy4z5a6()
+    local _0xh4i5j6 = _0x4m5n6o:CreateTab("🔫 Spawner", 4483362458)
+    _0xh4i5j6:CreateSection("Spawner de Armas")
+    
+    local _0xk7l8m9 = _0xh4i5j6:CreateButton({Name = "🔪 Spawn Knife (Murderer)", Callback = function()
+        _0xSpawnKnife()
+    end})
+    
+    local _0xt7u8v9 = _0xh4i5j6:CreateButton({Name = "🔫 Spawn Gun (Sheriff)", Callback = function()
+        _0xSpawnGun()
+    end})
+    
+    local _0xl7m8n9 = _0xh4i5j6:CreateButton({Name = "💎 Spawn Coins", Callback = function()
+        _0xSpawnCoins()
+    end})
+    
+    _0xh4i5j6:CreateSection("Auto Spawner")
+    
+    local _0xAutoKnife = _0xh4i5j6:CreateToggle({Name = "Auto Spawn Knife", CurrentValue = false, Flag = "AutoKnife", Callback = function(_0xn1o2p3)
+        _0x1j2k3l = _0xn1o2p3
+        if _0xn1o2p3 then
+            _0x1a2b3c:Notify({Title = "🔪 Activado", Content = "Spawneando cuchillos automáticamente...", Duration = 2})
+            _0xAutoSpawnKnife()
+        else
+            _0x1a2b3c:Notify({Title = "⏸️ Pausado", Content = "Auto spawn detenido", Duration = 2})
+        end
+    end})
+    
+    local _0xAutoGun = _0xh4i5j6:CreateToggle({Name = "Auto Spawn Gun", CurrentValue = false, Flag = "AutoGun", Callback = function(_0xw1x2y3)
+        _0x7g8h9i = _0xw1x2y3
+        if _0xw1x2y3 then
+            _0x1a2b3c:Notify({Title = "🔫 Activado", Content = "Spawneando armas automáticamente...", Duration = 2})
+            _0xAutoSpawnGun()
+        else
+            _0x1a2b3c:Notify({Title = "⏸️ Pausado", Content = "Auto spawn detenido", Duration = 2})
+        end
+    end})
+    
+    local _0xc7d8e9 = 1
+    local _0xf1g2h3 = _0xh4i5j6:CreateSlider({Name = "Velocidad de Spawn", Range = {0.5, 5}, Increment = 0.5, CurrentValue = 1, Flag = "SpawnSpeed", Callback = function(_0xi4j5k6)
+        _0xc7d8e9 = _0xi4j5k6
+    end})
+    
+    local _0xr4s5t6 = _0xh4i5j6:CreateToggle({Name = "Spawn en tu Posición", CurrentValue = true, Flag = "SpawnAtPlayer", Callback = function(_0xu7v8w9) end})
+    
+    local _0xx1y2z3 = _0x4m5n6o:CreateTab("🌍 Teleports", 4483362458)
+    _0xx1y2z3:CreateSection("Lugares Importantes")
+    
+    local _0xa4b5c6 = _0xx1y2z3:CreateButton({Name = "🏠 TP a Lobby", Callback = function()
+        _0xTPLobby()
+    end})
+    
+    local _0xg1h2i3 = _0xx1y2z3:CreateButton({Name = "🎯 TP a Map Center", Callback = function()
+        _0xTPMapCenter()
+    end})
+    
+    local _0xm7n8o9 = _0xx1y2z3:CreateButton({Name = "💎 TP a Coins", Callback = function()
+        _0xTPCoins()
+    end})
+    
+    _0xx1y2z3:CreateSection("Jugadores")
+    
+    local _0xs4t5u6 = {}
+    for _, _0xv7w8x9 in pairs(game.Players:GetPlayers()) do
+        if _0xv7w8x9 ~= game.Players.LocalPlayer then
+            table.insert(_0xs4t5u6, _0xv7w8x9.Name)
+        end
+    end
+    
+    local _0xy1z2a3 = ""
+    local _0xb4c5d6 = _0xx1y2z3:CreateDropdown({Name = "Seleccionar Jugador", Options = _0xs4t5u6, CurrentOption = _0xs4t5u6[1] or "Ninguno", Flag = "PlayerTP", Callback = function(_0xe7f8g9)
+        _0xy1z2a3 = _0xe7f8g9
+    end})
+    
+    local _0xh1i2j3 = _0xx1y2z3:CreateButton({Name = "➡️ Teleportarse al Jugador", Callback = function()
+        if _0xy1z2a3 ~= "" then
+            _0xk4l5m6(_0xy1z2a3)
+        end
+    end})
+    
+    local _0xn7o8p9 = _0x4m5n6o:CreateTab("⚡ Exploits", 4483362458)
+    _0xn7o8p9:CreateSection("Movimiento")
+    
+    local _0xq1r2s3 = _0xn7o8p9:CreateSlider({Name = "Velocidad de Movimiento", Range = {16, 200}, Increment = 1, CurrentValue = 16, Flag = "WalkSpeed", Callback = function(_0xt4u5v6)
+        local _0xw7x8y9 = game.Players.LocalPlayer
+        if _0xw7x8y9.Character and _0xw7x8y9.Character:FindFirstChild("Humanoid") then
+            _0xw7x8y9.Character.Humanoid.WalkSpeed = _0xt4u5v6
+        end
+    end})
+    
+    local _0xz1a2b3 = _0xn7o8p9:CreateSlider({Name = "Poder de Salto", Range = {50, 300}, Increment = 1, CurrentValue = 50, Flag = "JumpPower", Callback = function(_0xc4d5e6)
+        local _0xf7g8h9 = game.Players.LocalPlayer
+        if _0xf7g8h9.Character and _0xf7g8h9.Character:FindFirstChild("Humanoid") then
+            _0xf7g8h9.Character.Humanoid.JumpPower = _0xc4d5e6
+        end
+    end})
+    
+    local _0xi1j2k3 = false
+    local _0xl4m5n6 = _0xn7o8p9:CreateToggle({Name = "Noclip (Atravesar Paredes)", CurrentValue = false, Flag = "Noclip", Callback = function(_0xo7p8q9)
+        _0xi1j2k3 = _0xo7p8q9
+        if _0xo7p8q9 then
+            _0xr1s2t3()
+        end
+    end})
+    
+    _0xn7o8p9:CreateSection("Murder Mystery")
+    
+    local _0xu4v5w6 = _0xn7o8p9:CreateToggle({Name = "Ver Roles (ESP)", CurrentValue = false, Flag = "RoleESP", Callback = function(_0xx7y8z9)
+        if _0xx7y8z9 then
+            _0xShowRoles()
+        else
+            _0xHideRoles()
+        end
+    end})
+    
+    local _0xShowMurderer = _0xn7o8p9:CreateButton({Name = "🔪 Mostrar Murderer", Callback = function()
+        _0xRevealMurderer()
+    end})
+    
+    local _0xd4e5f6 = _0x4m5n6o:CreateTab("👁️ Visual", 4483362458)
+    _0xd4e5f6:CreateSection("ESP y Visibilidad")
+    
+    local _0xg7h8i9 = _0xd4e5f6:CreateToggle({Name = "ESP Armas", CurrentValue = false, Flag = "WeaponESP", Callback = function(_0xj1k2l3)
+        if _0xj1k2l3 then
+            _0xm4n5o6()
+        else
+            _0xp7q8r9()
+        end
+    end})
+    
+    local _0xs1t2u3 = _0xd4e5f6:CreateToggle({Name = "ESP Jugadores", CurrentValue = false, Flag = "PlayerESP", Callback = function(_0xv4w5x6)
+        if _0xv4w5x6 then
+            _0xy7z8a9()
+        else
+            _0xb1c2d3()
+        end
+    end})
+    
+    local _0xe4f5g6 = _0xd4e5f6:CreateButton({Name = "💡 Fullbright", Callback = function()
+        _0xh7i8j9()
+    end})
+    
+    local _0xk1l2m3 = _0x4m5n6o:CreateTab("🔧 Misc", 4483362458)
+    _0xk1l2m3:CreateSection("Utilidades")
+    
+    local _0xw4x5y6 = _0xk1l2m3:CreateToggle({Name = "Salto Infinito", CurrentValue = false, Flag = "InfiniteJump", Callback = function(_0xz7a8b9)
+        if _0xz7a8b9 then
+            _0xc1d2e3()
+        end
+    end})
+    
+    local _0xAutoCollect = _0xk1l2m3:CreateToggle({Name = "Auto Colectar Coins", CurrentValue = false, Flag = "AutoCollectCoins", Callback = function(_0xCollect)
+        if _0xCollect then
+            _0xAutoCollectCoins()
+        end
+    end})
+    
+    local _0xf4g5h6 = _0xk1l2m3:CreateButton({Name = "🔄 Rejoin Servidor", Callback = function()
+        game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.LocalPlayer)
+    end})
+end
+
+-- Funciones de Spawn
+function _0xSpawnKnife()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local knife = game:GetService("ReplicatedStorage"):FindFirstChild("Knife") or workspace:FindFirstChild("Knife")
+        if knife then
+            local clonedKnife = knife:Clone()
+            clonedKnife.Parent = workspace
+            clonedKnife.Handle.CFrame = player.Character.HumanoidRootPart.CFrame + Vector3.new(0, 2, 0)
+            _0x1a2b3c:Notify({Title = "🔪 Spawneado", Content = "Cuchillo spawneado exitosamente", Duration = 2})
+        else
+            _0x1a2b3c:Notify({Title = "❌ Error", Content = "No se encontró el modelo del cuchillo", Duration = 2})
+        end
+    end
+end
+
+function _0xSpawnGun()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local gun = game:GetService("ReplicatedStorage"):FindFirstChild("Gun") or workspace:FindFirstChild("Gun")
+        if gun then
+            local clonedGun = gun:Clone()
+            clonedGun.Parent = workspace
+            clonedGun.Handle.CFrame = player.Character.HumanoidRootPart.CFrame + Vector3.new(0, 2, 0)
+            _0x1a2b3c:Notify({Title = "🔫 Spawneado", Content = "Arma spawneada exitosamente", Duration = 2})
+        else
+            _0x1a2b3c:Notify({Title = "❌ Error", Content = "No se encontró el modelo del arma", Duration = 2})
+        end
+    end
+end
+
+function _0xSpawnCoins()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local coinCount = 0
+        for i = 1, 10 do
+            local coin = game:GetService("ReplicatedStorage"):FindFirstChild("Coin") or workspace:FindFirstChild("Coin")
+            if coin then
+                local clonedCoin = coin:Clone()
+                clonedCoin.Parent = workspace
+                local angle = (i / 10) * math.pi * 2
+                local offset = Vector3.new(math.cos(angle) * 5, 2, math.sin(angle) * 5)
+                clonedCoin.CFrame = player.Character.HumanoidRootPart.CFrame + offset
+                coinCount = coinCount + 1
+            end
+        end
+        _0x1a2b3c:Notify({Title = "💎 Spawneado", Content = "Se spawnearon "..coinCount.." monedas", Duration = 2})
+    end
+end
+
+function _0xAutoSpawnKnife()
+    spawn(function()
+        while _0x1j2k3l do
+            _0xSpawnKnife()
+            wait(_0xc7d8e9 or 1)
+        end
+    end)
+end
+
+function _0xAutoSpawnGun()
+    spawn(function()
+        while _0x7g8h9i do
+            _0xSpawnGun()
+            wait(_0xc7d8e9 or 1)
+        end
+    end)
+end
+
+function _0xAutoCollectCoins()
+    spawn(function()
+        while task.wait(0.5) do
+            for _, coin in pairs(workspace:GetDescendants()) do
+                if coin.Name == "Coin" and coin:IsA("BasePart") then
+                    local player = game.Players.LocalPlayer
+                    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                        firetouchinterest(player.Character.HumanoidRootPart, coin, 0)
+                        wait(0.1)
+                        firetouchinterest(player.Character.HumanoidRootPart, coin, 1)
+                    end
+                end
+            end
+        end
+    end)
+end
+
+-- Funciones de Teleport
+function _0xTPLobby()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        local lobby = workspace:FindFirstChild("Lobby") or workspace:FindFirstChild("Spawn")
+        if lobby then
+            player.Character.HumanoidRootPart.CFrame = lobby.CFrame + Vector3.new(0, 5, 0)
+        end
+    end
+end
+
+function _0xTPMapCenter()
+    local player = game.Players.LocalPlayer
+    if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+        player.Character.HumanoidRootPart.CFrame = CFrame.new(0, 10, 0)
+    end
+end
+
+function _0xTPCoins()
+    for _, coin in pairs(workspace:GetDescendants()) do
+        if coin.Name == "Coin" and coin:IsA("BasePart") then
+            local player = game.Players.LocalPlayer
+            if player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+                player.Character.HumanoidRootPart.CFrame = coin.CFrame
+                wait(0.5)
+                break
+            end
+        end
+    end
+end
+
+function _0xk4l5m6(_0xh4i5j6)
+    local _0xk7l8m9 = game.Players:FindFirstChild(_0xh4i5j6)
+    if _0xk7l8m9 and _0xk7l8m9.Character and _0xk7l8m9.Character:FindFirstChild("HumanoidRootPart") then
+        local _0xn1o2p3 = game.Players.LocalPlayer
+        if _0xn1o2p3.Character and _0xn1o2p3.Character:FindFirstChild("HumanoidRootPart") then
+            _0xn1o2p3.Character.HumanoidRootPart.CFrame = _0xk7l8m9.Character.HumanoidRootPart.CFrame
+        end
+    end
+end
+
+-- Funciones de ESP
+function _0xShowRoles()
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player.Character and player.Character:FindFirstChild("Knife") then
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "MurdererESP"
+            highlight.Parent = player.Character
+            highlight.FillColor = Color3.new(1, 0, 0)
+            highlight.OutlineColor = Color3.new(1, 0, 0)
+        elseif player.Character and player.Character:FindFirstChild("Gun") then
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "SheriffESP"
+            highlight.Parent = player.Character
+            highlight.FillColor = Color3.new(0, 0, 1)
+            highlight.OutlineColor = Color3.new(0, 0, 1)
+        end
+    end
+end
+
+function _0xHideRoles()
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player.Character then
+            for _, v in pairs(player.Character:GetChildren()) do
+                if v:IsA("Highlight") and (v.Name == "MurdererESP" or v.Name == "SheriffESP") then
+                    v:Destroy()
+                end
+            end
+        end
+    end
+end
+
+function _0xRevealMurderer()
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player.Character and player.Character:FindFirstChild("Knife") then
+            _0x1a2b3c:Notify({Title = "🔪 Murderer", Content = "El asesino es: "..player.Name, Duration = 5})
+        end
+    end
+end
+
+function _0xr1s2t3()
+    spawn(function()
+        while _0xi1j2k3 do
+            local _0xq4r5s6 = game.Players.LocalPlayer
+            if _0xq4r5s6.Character then
+                for _, _0xt7u8v9 in pairs(_0xq4r5s6.Character:GetDescendants()) do
+                    if _0xt7u8v9:IsA("BasePart") then
+                        _0xt7u8v9.CanCollide = false
+                    end
+                end
+            end
+            wait()
+        end
+        if _0xq4r5s6.Character then
+            for _, _0xw1x2y3 in pairs(_0xq4r5s6.Character:GetDescendants()) do
+                if _0xw1x2y3:IsA("BasePart") then
+                    _0xw1x2y3.CanCollide = true
+                end
+            end
+        end
+    end)
+end
+
+function _0xm4n5o6()
+    for _, weapon in pairs(workspace:GetDescendants()) do
+        if (weapon.Name == "Knife" or weapon.Name == "Gun") and weapon:IsA("Model") then
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "WeaponESP"
+            highlight.Parent = weapon
+            highlight.FillColor = Color3.new(1, 1, 0)
+            highlight.OutlineColor = Color3.new(1, 1, 1)
+            highlight.FillTransparency = 0.5
+        end
+    end
+end
+
+function _0xp7q8r9()
+    for _, weapon in pairs(workspace:GetDescendants()) do
+        if weapon:IsA("Highlight") and weapon.Name == "WeaponESP" then
+            weapon:Destroy()
+        end
+    end
+end
+
+function _0xy7z8a9()
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player ~= game.Players.LocalPlayer and player.Character then
+            local highlight = Instance.new("Highlight")
+            highlight.Name = "PlayerESP"
+            highlight.Parent = player.Character
+            highlight.FillColor = Color3.new(0, 1, 0)
+            highlight.OutlineColor = Color3.new(1, 1, 1)
+            highlight.FillTransparency = 0.5
+        end
+    end
+end
+
+function _0xb1c2d3()
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player.Character then
+            local esp = player.Character:FindFirstChild("PlayerESP")
+            if esp then
+                esp:Destroy()
+            end
+        end
+    end
+end
+
+function _0xh7i8j9()
+    local lighting = game:GetService("Lighting")
+    lighting.Brightness = 2
+    lighting.ClockTime = 14
+    lighting.FogEnd = 100000
+    lighting.GlobalShadows = false
+    lighting.OutdoorAmbient = Color3.new(0.5, 0.5, 0.5)
+    _0x1a2b3c:Notify({Title = "💡 Fullbright", Content = "Iluminación máxima activada", Duration = 2})
+end
+
+function _0xc1d2e3()
+    game:GetService("UserInputService").JumpRequest:Connect(function()
+        local player = game.Players.LocalPlayer
+        if player.Character and player.Character:FindFirstChild("Humanoid") then
+            player.Character.Humanoid:ChangeState("Jumping")
+        end
+    end)
+end
